@@ -1,0 +1,26 @@
+{
+  "manifest_version": "0.4",
+  "name": "recherche-entreprise-mcp",
+  "display_name": "Recherche Entreprise MCP",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "description": "API Recherche d'Entreprises (data.gouv.fr) — recherche full-text, filtres sectoriels et géographiques, lookup SIREN/SIRET, recherche par dirigeant. Aucune clé API requise.",
+  "author": {
+    "name": "aureTheDev"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"]
+    }
+  },
+  "tools": [
+    { "name": "get_entreprise_by_siren",      "description": "Lookup direct par SIREN (9 chiffres) ou SIRET (14 chiffres)" },
+    { "name": "search_entreprises",           "description": "Recherche full-text avec filtres sectoriels, géographiques, financiers et certifications" },
+    { "name": "search_entreprises_near_point","description": "Recherche d'entreprises autour d'un point géographique (lat/long, rayon jusqu'à 50 km)" },
+    { "name": "search_by_dirigeant",          "description": "Recherche par nom de dirigeant ou d'élu" },
+    { "name": "search_by_activite",           "description": "Recherche par code NAF/APE ou section d'activité" }
+  ]
+}
